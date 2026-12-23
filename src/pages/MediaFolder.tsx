@@ -37,12 +37,12 @@ export default function MediaFolder() {
       <div className="absolute inset-0 bg-gradient-to-b from-secondary/40 via-background to-background" />
       <div className="container mx-auto px-4 relative z-10">
         <div className="max-w-6xl mx-auto mb-8">
-          <Link to="/media" className="inline-flex items-center gap-2 font-cinzel text-[11px] tracking-[0.3em] text-primary/70 hover:text-primary transition-colors uppercase">
+          <Link to="/media" className="inline-flex min-h-11 items-center gap-2 font-cinzel text-[11px] tracking-[0.3em] text-primary/70 hover:text-primary transition-colors uppercase">
             <ChevronLeft size={14} />
             {t("media.back")}
           </Link>
         </div>
-        <SectionTitle eyebrow="MEDIA LIBRARY">{t(folder.titleKey)}</SectionTitle>
+        <SectionTitle eyebrow={t("nav.media")}>{t(folder.titleKey)}</SectionTitle>
         <p className="text-center max-w-2xl mx-auto font-cormorant italic text-foreground/70 -mt-8 mb-4">{t(folder.descKey)}</p>
         <p className="text-center font-cinzel text-[10px] tracking-[0.3em] text-primary/70 uppercase mb-14">
           {t("media.source")}: {t(folder.sourceKey)}
@@ -87,6 +87,7 @@ export default function MediaFolder() {
                     </button>
                   )}
                 </div>
+                <p className="mt-4 font-cormorant text-xl leading-snug text-foreground" aria-live="polite">{t(folder.videos.find((v) => v.id === activeVideo)?.title || "")}</p>
               </Reveal>
               <Reveal delay={120}>
                 <div className="gothic-card ornate-frame rounded-sm p-4 h-full">
@@ -95,6 +96,8 @@ export default function MediaFolder() {
                   <div className="space-y-2 max-h-[420px] overflow-y-auto pr-1">
                     {folder.videos.map((v, i) => (
                       <button
+                        type="button"
+                        aria-pressed={activeVideo === v.id}
                         key={v.id}
                         onClick={() => { setActiveVideo(v.id); setPlaying(true); }}
                         className={`w-full flex items-center gap-3 p-3 rounded-sm text-left transition-all duration-300 border ${
@@ -103,13 +106,13 @@ export default function MediaFolder() {
                             : "bg-background/40 border-transparent hover:border-primary/30 hover:bg-primary/5"
                         }`}
                       >
-                        <div className={`relative w-16 h-10 rounded-sm overflow-hidden bg-black flex-shrink-0 flex items-center justify-center ${activeVideo === v.id ? "ring-1 ring-primary/60" : ""}`}>
+                        <div className={`relative w-16 h-10 rounded-sm overflow-hidden bg-background flex-shrink-0 flex items-center justify-center ${activeVideo === v.id ? "ring-1 ring-primary/60" : ""}`}>
                           <img src={`https://i.ytimg.com/vi/${v.id}/mqdefault.jpg`} alt={t(v.title)} width={320} height={180} loading="lazy" decoding="async" className="w-full h-full object-cover" />
                           <Play size={14} className="absolute text-primary drop-shadow-lg" />
                         </div>
                         <div className="flex-1 min-w-0">
                           <div className="font-cinzel text-[10px] tracking-[0.25em] text-primary/70 uppercase">#{String(i + 1).padStart(2, "0")}</div>
-                          <div className="font-cormorant text-sm text-foreground/90 truncate">{t(v.title)}</div>
+                          <div className="font-cormorant text-base leading-snug text-foreground/90">{t(v.title)}</div>
                         </div>
                       </button>
                     ))}
@@ -139,10 +142,10 @@ export default function MediaFolder() {
                     loading={index === 0 ? "eager" : "lazy"} decoding="async"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-background/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
-                  <div className="absolute top-3 right-3 p-2 rounded-sm bg-background/70 backdrop-blur-md border border-primary/30 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                  <div className="gallery-zoom absolute top-3 right-3 p-2 rounded-sm bg-background/70 backdrop-blur-md border border-primary/30 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
                     <ZoomIn size={14} className="text-primary" />
                   </div>
-                  <div className="absolute bottom-3 left-4 right-4 flex items-center gap-2 opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-700">
+                  <div className="gallery-caption absolute bottom-3 left-4 right-4 flex items-center gap-2 opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-700">
                     <span className="text-primary/70 text-xs">◆</span>
                     <span className="font-cinzel text-[10px] tracking-[0.3em] text-foreground/80 uppercase">{t("media.plate")} {String(index + 1).padStart(2, "0")} · {t(folder.captionKey)}</span>
                   </div>

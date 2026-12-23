@@ -22,3 +22,8 @@ P1/P2 require separate approval and are not part of this execution.
 - [x] Use lightweight mobile hero and eager first media previews; keep full-size lightbox photos.
 - [x] Remove mobile reveal delays and reset scroll on page changes.
 - [x] Verify mobile languages, gallery loading and page switching; do not publish this update.
+# Approved four-area refinement
+- [ ] Clarify biography reading and detail controls without replacing content.
+- [ ] Polish media browsing, playlist selection and work cards.
+- [ ] Refine contact panel readability, quick actions and touch targets.
+- [ ] Verify multilingual desktop/mobile interactions and save without publishing.

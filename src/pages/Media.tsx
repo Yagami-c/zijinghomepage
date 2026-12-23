@@ -10,7 +10,7 @@ export default function Media() {
   return (
     <section className="py-16 gothic-pattern relative overflow-hidden">
       <div className="container mx-auto px-4 relative z-10">
-        <SectionTitle eyebrow="MEDIA LIBRARY">{t("media.title")}</SectionTitle>
+        <SectionTitle eyebrow={t("nav.media")}>{t("media.title")}</SectionTitle>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
           {mediaFolders.map((folder, i) => (
@@ -34,7 +34,7 @@ export default function Media() {
                   <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700 bg-[radial-gradient(ellipse_at_center,hsl(var(--primary)/0.18),transparent_65%)]" />
                   <div className="absolute top-4 left-4 flex items-center gap-2 px-3 py-1.5 rounded-sm bg-background/70 backdrop-blur-md border border-primary/30">
                     <Folder size={14} className="text-primary" />
-                    <span className="font-cinzel text-[10px] tracking-[0.3em] text-primary/90 uppercase">Folder</span>
+                    <span className="font-cinzel text-[10px] tracking-[0.3em] text-primary/90 uppercase">{t(folder.videos.length ? "media.videos" : "media.photos")}</span>
                   </div>
                 </div>
                 <div className="p-6 space-y-3">

@@ -8,7 +8,7 @@ import {
 } from "@/components/ui/sheet";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { cn } from "@/lib/utils";
-import { Phone, Copy, Check, X } from "lucide-react";
+import { Phone, Copy, Check, X, ArrowUpRight } from "lucide-react";
 
 export const OPEN_CONTACT_EVENT = "open-contact-sidebar";
 
@@ -78,7 +78,7 @@ const QuickAction = ({
       <span className={cn("brand-tile w-12 h-12 rounded-[14px] group-hover:scale-110 transition-transform duration-300", tile)}>
         {icon}
       </span>
-      <span className="font-cinzel text-[10px] uppercase tracking-[0.16em] text-muted-foreground group-hover:text-primary transition-colors">
+      <span className="font-cinzel text-xs uppercase tracking-[0.08em] text-center break-words px-1 text-muted-foreground group-hover:text-primary transition-colors">
         {label}
       </span>
     </>
@@ -132,21 +132,21 @@ const ChannelRow = ({
         {label}
       </span>
       {href ? (
-        <a href={href} className="text-lg font-cormorant text-foreground hover:text-primary transition-colors block truncate">
+        <a href={href} className="text-lg font-cormorant text-foreground hover:text-primary transition-colors block break-words">
           {value}
         </a>
       ) : (
-        <span className="text-lg font-cormorant text-foreground block truncate">{value}</span>
+        <span className="text-lg font-cormorant text-foreground block break-words">{value}</span>
       )}
       {sub && <span className="text-xs text-muted-foreground font-cormorant italic">{sub}</span>}
     </div>
     <button
       type="button"
       onClick={onCopy}
-      aria-label={copied ? copiedLabel : copyLabel}
+      aria-label={`${copied ? copiedLabel : copyLabel} — ${label}`}
       title={copied ? copiedLabel : copyLabel}
       className={cn(
-        "shrink-0 w-9 h-9 rounded-full border flex items-center justify-center transition-all duration-300 active:scale-90 [touch-action:manipulation]",
+        "shrink-0 w-11 h-11 rounded-full border flex items-center justify-center transition-all duration-300 active:scale-90 [touch-action:manipulation]",
         copied
           ? "border-primary/80 text-primary bg-primary/15 shadow-[0_0_20px_-6px_hsl(var(--primary)/0.7)]"
           : "border-border/70 text-muted-foreground hover:text-primary hover:border-primary/50 hover:bg-muted"
@@ -182,9 +182,10 @@ const SocialCard = ({
     <span className={cn("brand-tile w-10 h-10 rounded-[12px] group-hover:scale-110 transition-transform duration-300", tile)}>
       <Glyph />
     </span>
-    <span className="font-cinzel text-[10px] uppercase tracking-[0.18em] text-muted-foreground group-hover:text-primary transition-colors">
+    <span className="font-cinzel text-xs uppercase tracking-[0.08em] text-muted-foreground group-hover:text-primary transition-colors">
       {ariaLabel}
     </span>
+    <ArrowUpRight size={14} className="text-primary/70" aria-hidden="true" />
   </a>
 );
 
@@ -219,10 +220,10 @@ export function ContactSidebar() {
       <SheetTrigger asChild>
         <button
           aria-label={t("contact.title")}
-          className="group fixed right-5 bottom-6 md:right-8 md:bottom-10 z-40 flex items-center gap-3 pl-4 pr-5 py-3 rounded-full border border-primary/40 bg-background/75 backdrop-blur-md shadow-[0_15px_30px_-5px_rgba(0,0,0,0.5),inset_0_1px_1px_rgba(255,255,255,0.08)] hover:border-primary/80 hover:bg-background/90 hover:shadow-[0_20px_40px_-5px_hsl(var(--primary)/0.25)] transition-all duration-500 hover:-translate-y-0.5 active:scale-95"
+          className="contact-trigger group fixed right-5 bottom-6 md:right-8 md:bottom-10 z-40 flex items-center gap-3 pl-4 pr-5 py-3 rounded-full border border-primary/40 bg-background/75 backdrop-blur-md shadow-[0_15px_30px_-5px_rgba(0,0,0,0.5),inset_0_1px_1px_rgba(255,255,255,0.08)] hover:border-primary/80 hover:bg-background/90 hover:shadow-[0_20px_40px_-5px_hsl(var(--primary)/0.25)] transition-all duration-500 hover:-translate-y-0.5 active:scale-95"
         >
           <span className="absolute inset-0 rounded-full bg-primary/10 opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
-          <span className="relative flex h-2 w-2 items-center justify-center rounded-full bg-primary shadow-[0_0_10px_hsl(var(--primary))] animate-pulse" />
+          <Phone size={18} className="relative text-primary" aria-hidden="true" />
           <span className="relative font-cinzel text-[11px] tracking-[0.22em] uppercase text-foreground/90 group-hover:text-primary transition-colors duration-300">
             {t("nav.contact")}
           </span>
@@ -235,8 +236,8 @@ export function ContactSidebar() {
       >
         <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-primary/60 to-transparent" />
 
-        <div className="flex flex-col h-full overflow-y-auto px-6 pt-8 pb-10 md:px-10 md:pt-10">
-          <SheetHeader className="mb-8 text-left space-y-0">
+        <div className="contact-refined flex flex-col h-full overflow-y-auto px-4 pt-5 pb-10 sm:px-8 sm:pt-8">
+          <SheetHeader className="sticky top-0 z-10 mb-6 bg-background/95 pb-4 text-left space-y-0">
             <div className="flex items-start justify-between gap-4">
               <div className="space-y-2">
                 <span className="text-[10px] uppercase tracking-[0.3em] text-primary font-cinzel">
@@ -248,7 +249,7 @@ export function ContactSidebar() {
               </div>
               <button
                 onClick={() => setOpen(false)}
-                className="shrink-0 w-9 h-9 rounded-full border border-border/70 bg-card/40 flex items-center justify-center hover:bg-muted hover:border-primary/40 hover:text-primary transition-all duration-300 active:scale-95"
+                className="shrink-0 w-11 h-11 rounded-full border border-border/70 bg-card/40 flex items-center justify-center hover:bg-muted hover:border-primary/40 hover:text-primary transition-all duration-300 active:scale-95"
                 aria-label={t("ui.close")}
               >
                 <X size={15} />
@@ -260,7 +261,7 @@ export function ContactSidebar() {
           <span className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground mb-3 font-cinzel block">
             {t("contact.quick")}
           </span>
-          <div className="grid grid-cols-3 gap-3 mb-8">
+          <div className="grid grid-cols-3 gap-2 mb-6">
             <QuickAction label={t("contact.call")} href={`tel:${PHONE_RAW}`} icon={<PhoneGlyph />} tile="brand-phone" />
             <QuickAction label={t("contact.whatsapp")} href={`https://wa.me/${PHONE_RAW.replace("+", "")}`} icon={<WhatsappGlyph />} tile="brand-whatsapp" />
             <QuickAction label={t("contact.telegram")} href={`https://t.me/${PHONE_RAW}`} icon={<TelegramGlyph />} tile="brand-telegram" />
