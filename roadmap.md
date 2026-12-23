@@ -16,3 +16,9 @@ P1/P2 require separate approval and are not part of this execution.
 - [x] Keep menu links visible without an expand button on every screen size.
 - [x] Reduce homepage rendering work and preserve navigation while other pages load.
 - [x] Verify the updated pages and request publishing after checks.
+
+# Approved mobile sizing and loading refinement
+- [x] Tighten mobile spacing without changing the dark-gold visual direction or visible menu.
+- [x] Use lightweight mobile hero and eager first media previews; keep full-size lightbox photos.
+- [x] Remove mobile reveal delays and reset scroll on page changes.
+- [x] Verify mobile languages, gallery loading and page switching; do not publish this update.

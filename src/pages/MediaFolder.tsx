@@ -75,7 +75,8 @@ export default function MediaFolder() {
                         src={`https://i.ytimg.com/vi/${activeVideo}/hqdefault.jpg`}
                         alt={t(folder.videos.find((v) => v.id === activeVideo)?.title || "")}
                         className="w-full h-full object-cover transition-transform duration-[1200ms] group-hover:scale-105"
-                        loading="lazy" decoding="async"
+                        width={480} height={360}
+                        loading="eager" decoding="async"
                       />
                       <span className="absolute inset-0 bg-background/35 group-hover:bg-background/20 transition-colors" />
                       <span className="absolute inset-0 flex items-center justify-center">
@@ -135,7 +136,7 @@ export default function MediaFolder() {
                     {...previewSize(image)}
                     alt={`${t(folder.captionKey)} — ${t(folder.titleKey)} ${index + 1}`}
                     className="w-full h-auto object-cover group-hover:scale-[1.06] transition-transform duration-[1200ms] ease-out"
-                    loading="lazy" decoding="async"
+                    loading={index === 0 ? "eager" : "lazy"} decoding="async"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-background/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
                   <div className="absolute top-3 right-3 p-2 rounded-sm bg-background/70 backdrop-blur-md border border-primary/30 opacity-0 group-hover:opacity-100 transition-opacity duration-500">

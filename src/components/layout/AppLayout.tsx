@@ -1,11 +1,15 @@
-import { Outlet } from "react-router-dom";
+import { Outlet, useLocation } from "react-router-dom";
 import { Navbar } from "@/components/Navbar";
 import { ContactSidebar } from "@/components/ContactSidebar";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { Suspense } from "react";
+import { Suspense, useLayoutEffect } from "react";
 
 export default function AppLayout() {
   const { t } = useLanguage();
+  const { pathname } = useLocation();
+  useLayoutEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  }, [pathname]);
   return (
     <div className="min-h-screen bg-background flex flex-col">
       <Navbar />

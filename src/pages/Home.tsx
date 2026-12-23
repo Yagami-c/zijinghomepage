@@ -17,12 +17,15 @@ export default function Home() {
   return (
     <div className="portfolio">
       <section className="portfolio-hero relative overflow-hidden border-b border-border">
-        <img src={heroPhoto} srcSet={`${heroPhoto.replace('/lovable-uploads/', '/lovable-uploads/thumbs/')} 640w, ${heroPhoto} 1600w`} sizes="100vw" alt={`${t("hero.name")} — ${t("media.photo.stage")}`} className="absolute inset-0 h-full w-full object-cover object-[65%_center]" fetchPriority="high" decoding="async" width={1600} height={1067} />
+        <picture>
+          <source media="(max-width: 767px)" srcSet={heroPhoto.replace('/lovable-uploads/', '/lovable-uploads/thumbs/')} />
+          <img src={heroPhoto} srcSet={`${heroPhoto.replace('/lovable-uploads/', '/lovable-uploads/thumbs/')} 640w, ${heroPhoto} 1600w`} sizes="100vw" alt={`${t("hero.name")} — ${t("media.photo.stage")}`} className="absolute inset-0 h-full w-full object-cover object-[65%_center]" {...{ fetchpriority: "high" }} loading="eager" decoding="async" width={1600} height={1067} />
+        </picture>
         <div className="portfolio-hero-shade absolute inset-0" />
-        <div className="portfolio-hero-content container relative mx-auto flex items-end px-4 py-10 md:items-center lg:py-12">
-          <div className="max-w-xl space-y-5">
+        <div className="portfolio-hero-content container relative mx-auto flex items-end px-4 py-6 md:items-center md:py-10 lg:py-12">
+          <div className="min-w-0 max-w-xl space-y-4 md:space-y-5">
             <Eyebrow>{t("home.eyebrow")}</Eyebrow>
-            <h1 className="font-cormorant text-5xl leading-none text-foreground md:text-7xl">{t("hero.name")}</h1>
+            <h1 className="font-cormorant text-[2.625rem] leading-none text-foreground sm:text-5xl md:text-7xl">{t("hero.name")}</h1>
             <p className="max-w-lg font-cormorant text-xl leading-snug text-foreground md:text-3xl">{t("brand.positioning")}</p>
             <p className="max-w-lg text-base text-foreground/90">{t("home.cred.1")}</p>
             <div className="flex flex-wrap gap-3 pt-2">

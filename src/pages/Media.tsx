@@ -25,7 +25,9 @@ export default function Media() {
                     src={thumb(folder.cover)}
                     alt={t(folder.titleKey)}
                     className="w-full h-full object-cover group-hover:scale-[1.12] transition-transform duration-[1200ms] ease-out"
-                    loading="lazy"
+                    width={640}
+                    height={480}
+                    loading={i === 0 ? "eager" : "lazy"}
                     decoding="async"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent" />
